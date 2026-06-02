@@ -6,8 +6,6 @@ import java.util.Random;
 public class RollDices {
 
     /*
-     ANALISIS DEL PROBLEMA:
-
      El programa lanza dos dados.
      El jugador inicia con 5 vidas.
      Cada dado tiene valores entre 1 y 6.
@@ -20,28 +18,28 @@ public class RollDices {
      Al final se muestra un informe.
     */
 
-    // VARIABLES DEL JUEGO
+    //JUEGO
     int vidas = 5;
     int numeroLanzamientos = 0;
     int lanzamientoActual = 1;
 
-    // VARIABLES PARA EL INFORME
+    //INFORME
     int totalLanzamientos = 0;
     int totalPares = 0;
     int totalImpares = 0;
     int totalDadosIguales = 0;
 
-    // VARIABLE PARA CONTAR DADOS IGUALES SEGUIDOS
+    //DAADOS IGUALES SEGUIDOS
     int dadosIgualesSeguidos = 0;
 
-    // VARIABLE PARA CONTROLAR EL JUEGO
+    // While
     boolean seguirJuego = true;
 
     // HERRAMIENTAS
     Scanner leer = new Scanner(System.in);
     Random aleatorio = new Random();
 
-    // FUNCION CON RETURN PARA LANZAR UN DADO
+    //LANZAR UN DADO
     public int lanzarDado() {
 
         int dado;
@@ -54,7 +52,7 @@ public class RollDices {
 
     public void jugar() {
 
-        System.out.print("Digite el numero de lanzamientos: ");
+        System.out.print("Dgite el numero de lanzamientos: ");
         numeroLanzamientos = leer.nextInt();
 
         while (seguirJuego == true) {
@@ -85,13 +83,13 @@ public class RollDices {
                 if (suma % 2 == 0) {
 
                     totalPares = totalPares + 1;
-                    System.out.println("La suma es par. El juego continua.");
+                    System.out.println("La summa es par. continua.");
 
                 } else {
 
                     totalImpares = totalImpares + 1;
                     vidas = vidas - 1;
-                    System.out.println("La suma es impar. Pierde una vida.");
+                    System.out.println("La suma es impar. menos una vida.");
                 }
 
                 if (dice1 == dice2) {
@@ -105,7 +103,7 @@ public class RollDices {
                         if (dice2 == 6) {
 
                             vidas = vidas + 1;
-                            System.out.println("Saco par de seis. Gana una vida.");
+                            System.out.println("Saco par de seis. mas una vida.");
                         }
                     }
 
@@ -114,7 +112,7 @@ public class RollDices {
                     dadosIgualesSeguidos = 0;
                 }
 
-                System.out.println("Vidas actuales: " + vidas);
+                System.out.println("Vidas actales: " + vidas);
 
                 if (vidas == 0) {
 
@@ -134,10 +132,10 @@ public class RollDices {
 
         System.out.println("-----------------------------");
         System.out.println("INFORME FINAL");
-        System.out.println("Numero total de lanzamientos: " + totalLanzamientos);
+        System.out.println("Numero total de lanzamentos: " + totalLanzamientos);
         System.out.println("Total de tiros con suma par generados: " + totalPares);
         System.out.println("Total de tiros con suma impar generados: " + totalImpares);
-        System.out.println("Total de tiros con dados iguales generados: " + totalDadosIguales);
+        System.out.println("Total de tiros con dadoos iguales generados: " + totalDadosIguales);
         System.out.println("-----------------------------");
 
         leer.close();
